@@ -1,46 +1,84 @@
-# Psst
+<p align="center">
+  <img src="Docs/Images/app-icon.png" width="88" alt="">
+</p>
+<h1 align="center">Psst</h1>
+<p align="center">选中一句话，在旁边看译文。读完，点回原文继续。</p>
+<p align="center">
+  <a href="https://github.com/cccccrzzzz/Psst/releases/latest">下载最新版</a> ·
+  <a href="#安装">Homebrew 安装</a> ·
+  <a href="#第一次翻译">第一次翻译</a> ·
+  <a href="#隐私与权限">隐私与权限</a> ·
+  <a href="#从源码构建">从源码构建</a>
+</p>
 
-macOS 26 及以上的原生菜单栏翻译工具。只依赖 Apple 提供的框架。设置使用系统分栏、分组表单和工具栏，窗口背景、侧栏选中效果、圆角和阴影由 macOS 绘制。
+<p align="center">
+  <img src="Docs/Images/source.png" alt="浅色浮窗显示选中的英语原文和简体中文译文" width="47%">
+  <img src="Docs/Images/translation-dark.png" alt="深色浮窗仅显示译文" width="47%">
+</p>
 
-## 开始使用
+Psst 是一款原生 macOS 菜单栏翻译工具。支持划词、输入、剪贴板和截图识字，默认使用 Apple 翻译在本机处理，无需 API 密钥。需要第二种译法时，可选用自己的 DeepSeek 账户做一次精译。
 
-打开 [Psst.app](dist/Psst.app)。首次启动会显示设置，之后留在菜单栏，不显示 Dock 图标。每次启动时划词翻译都处于关闭状态。
+## 安装
 
-| 操作 | 效果 |
+发布包适用于 **Apple Silicon · macOS 26 或更高版本**。
+
+```sh
+brew install --cask cccccrzzzz/tap/psst-translate
+```
+
+在「应用程序」中打开 **Psst Translate.app**。更新时运行 `brew upgrade --cask cccccrzzzz/tap/psst-translate`。请用上面的完整名称，Homebrew 官方的 [`psst`](https://formulae.brew.sh/cask/psst) 是另一个 Spotify 客户端。
+
+也可以从 [GitHub Releases](https://github.com/cccccrzzzz/Psst/releases/latest) 下载应用 ZIP。解压后将 **Psst.app** 拖到「应用程序」再启动。如已安装同名的 Spotify 客户端，请优先使用上面的 Homebrew 命令，避免覆盖已有应用。两种安装方式选一种即可。
+
+> 发布包使用本地临时签名（ad hoc），尚未经 Apple 公证。若首次启动时 macOS 提示无法验证开发者，请先核对下载来源。确认可信后，可按 [Apple 的说明](https://support.apple.com/zh-cn/102445) 前往「系统设置 → 隐私与安全性」，点「仍要打开」。
+
+## 第一次翻译
+
+第一次打开会显示设置窗口。以后在菜单栏找**引号气泡**，Psst 没有 Dock 图标。
+
+- **先试一句**　右键点气泡 →「输入翻译…」，输入或粘贴文字，点「翻译」。这一步无需辅助功能权限。首次使用某对语言时，系统可能提示下载语言包。
+- **边读边译**　单击气泡，按提示在「系统设置 → 隐私与安全性 → 辅助功能」允许 Psst 读取选区，返回后点「重新检查」。在其他应用双击单词或拖选一句话，译文就会出现在选区旁。
+- **图片或扫描件**　右键点气泡 →「截图翻译…」，在一块屏幕上框选中英文文字。单击或右键取消。遇到无法读取选区的 PDF 或网页，也可以手动复制文字，再选「翻译剪贴板」。
+
+**空心气泡表示划词关闭，实心表示开启。** 每次启动时划词默认关闭，单击气泡随时切换。右键或触控板双指点按可打开菜单，选择目标语言、进入设置或退出。
+
+## 阅读时怎么用
+
+| 想做的事 | 操作 |
 | --- | --- |
-| 单击菜单栏的引号气泡 | 切换划词翻译。空心表示关闭，实心表示开启 |
-| 右键或触控板双指点按 | 打开输入翻译、截图翻译、翻译剪贴板、目标语言和设置 |
-| 在其他应用双击单词或拖选文字 | 开启划词并得到权限后，在选区旁边显示译文 |
-| 点浮窗左上角的语言方向 | 更改目标语言，重新翻译当前文字 |
-| 点浮窗右侧的引号或复制图标 | 展开、收起原文，或复制当前译文 |
-| 点图钉，再拖动浮窗顶部的空白处 | 固定位置。连续划词更新同一窗口，点别处也会保留 |
-| 点浮窗右上角的 × | 收起当前译文，保留划词开关状态 |
+| 核对原文 | 点浮窗上的引号，展开或收起原文。点复制图标可复制当前译文。 |
+| 连续读几段 | 点图钉，再拖动浮窗顶部空白处调整位置。后续选区会更新同一个窗口，保留位置和宽度。 |
+| 更换目标语言 | 点浮窗左上角的语言方向，选择目标语言，当前文字会重新翻译。 |
+| 读双栏 PDF | 在「设置 → 翻译」开启「合并 PDF 换行」。Psst 连接段内换行，保留空行和普通连字符，只移除跨行的软连字符。 |
+| 收起译文 | 点浮窗右上角的 ×，划词开关保持原样。没有固定时，点击其他应用也会收起划词浮窗。 |
 
-译文浮窗使用系统液态玻璃材质。窗口宽度根据所选文字调整，短词收窄，长文在窗口内滚动。固定后会保留窗口宽度和位置。
+译文浮窗使用系统液态玻璃材质。短词会收窄，长文可在窗口内滚动。手动输入窗口会保留草稿，想恢复连续划词时请先关闭输入窗口。
 
-没有全局快捷键或键盘监听。关闭划词时会移除全局鼠标监听，并取消尚未完成的取词任务。未固定的划词浮窗在点击其他应用时收起。输入翻译会保留已有草稿，连续划词前请先关闭手动输入窗口。
+### 语言和外观
 
-## 设置
+<p align="center">
+  <img src="Docs/Images/translation-settings.png" width="48%" alt="翻译设置中的目标语言、合并 PDF 换行与原文显示选项">
+  <img src="Docs/Images/appearance.png" width="48%" alt="外观设置中的深浅主题、字号和实时预览">
+</p>
 
-右键点菜单栏的引号图标，选择「设置…」。用工具栏左侧的按钮收起或展开侧栏，右侧的纸笔按钮可以直接打开输入翻译。
+- **自动翻译**将中文译成英语，其他语言译成简体中文。也可指定简体中文、英语、日语、韩语、法语、德语或西班牙语作为目标语言。
+- **外观**可跟随系统或固定为浅色、深色。译文字号可从 13 到 22 pt 调整，设置页会实时预览。
+- **单次最多 12,000 字**。短词和专业术语可能误译，例如无线通信语境中的 *beam* 有时会被译成“光束”。可展开原文核对，或多选一句补充上下文。
 
-- **通用**　管理划词开关、固定浮窗与辅助功能权限。首次开启划词时，在「系统设置 → 隐私与安全性 → 辅助功能」允许 Psst 读取选区，返回后可点「重新检查」。手动翻译不需要这项权限。
-- **翻译**　自动模式下，中文译为英文，其他语言译为简体中文。可固定目标语言、显示原文、合并 PDF 段内换行。合并操作保留段落空行和普通连字符，只移除跨行的软连字符。Apple 翻译首次使用某对语言时可能提示安装语言包。
-- **外观**　选择跟随系统、浅色或深色，调整译文字号并实时预览。
-- **精译**　可选。将自己的 DeepSeek API 密钥保存到本机钥匙串。此后点击浮窗的星光图标才会将当前原文发给 DeepSeek，按个人 API 用量收费。再次点击可切回本机译文，也可在设置中移除密钥。普通划词、输入及截图不会自动调用 DeepSeek。
+## 隐私与权限
 
-## 隐私和已知边界
+| 功能 | 何时读取数据 |
+| --- | --- |
+| 划词 | 开启后用系统辅助功能接口读取选区。关闭即移除全局鼠标监听并取消未完成的取词任务。无全局快捷键或键盘监听，不模拟复制。 |
+| 剪贴板 | 只有点击「翻译剪贴板」或「粘贴」时才读取，点击复制译文时才写入。不轮询剪贴板，不保存翻译历史。 |
+| 截图 | 主动打开截图翻译时才请求「屏幕与系统音频录制」权限。Vision 在本机识别所选区域的中英文，Psst 不将截图写入磁盘。 |
+| DeepSeek 精译 | 在「设置 → 精译」保存个人 API 密钥后，主动点浮窗的星光图标才会把当前原文发给 DeepSeek，按个人 API 用量计费。再次点按可切回本机译文。密钥保存在本机钥匙串，可在设置中移除。 |
 
-- 只在主动打开截图翻译时才请求屏幕录制权限。拖动选择单个显示器内的区域，单击或右键取消。Vision 在后台从所选区域识别中英文，Psst 不将截图写入磁盘。
-- 日常取词只使用系统辅助功能接口。不会模拟复制，不会轮询剪贴板。仅在点击「翻译剪贴板」「粘贴」时主动读取剪贴板，只有点击复制译文才写入。Psst 不保存翻译历史。
-- 会跳过能识别的安全输入框和常见密码管理器。这无法覆盖所有第三方自绘界面，处理敏感资料时请关闭划词。
-- 部分 PDF、浏览器或自绘编辑器不公开选区，这时可手动翻译剪贴板或使用截图翻译。仅截取图片中必要的文字，不要向云端发送保密信息。
-- 单次最多处理 12,000 字。语言识别和专业名词可能有误，实测 Apple 会把无线通信语境中的 beam 译为“光束”。可展开原文核对。
-- 这是本地开发版，默认使用 ad hoc 签名。重新构建或移动应用后，macOS 可能要求重新授予权限。尚未签发 Developer ID 或公证。
+Psst 会跳过能识别的安全输入框和常见密码管理器，但无法覆盖所有第三方自绘界面。处理敏感资料时请关闭划词，避免把保密信息发给云端。更新、重新构建或移动应用后，macOS 可能要求重新授权。
 
-## 本地构建与验证
+## 从源码构建
 
-需要包含 macOS 26 或更新 SDK 的 Xcode 及 Swift 6.2 以上工具链。可以用 Xcode 打开 `Package.swift` 编辑。建议运行打包好的应用以确保菜单栏图标和权限归属正确。
+需要 Swift 6.2 或更高版本和 macOS 26 或更新的 SDK。项目只依赖 Apple 提供的框架，可直接用 Xcode 打开 `Package.swift`。在仓库根目录运行下列命令。
 
 ```sh
 swift test
@@ -48,23 +86,30 @@ bash Scripts/build.sh release
 open dist/Psst.app
 ```
 
-构建会生成当前机器架构的应用，并校验签名。若已持有签名证书，可通过 `CODE_SIGN_IDENTITY` 指定签名身份。新构建就绪后再退出旧版本，打开刚生成的应用。
+构建脚本生成当前机器架构的应用并校验签名。可通过 `CODE_SIGN_IDENTITY` 指定已有的签名身份。建议退出旧版本后再运行新生成的应用，以便识别菜单栏图标和权限归属。
+
+<details>
+<summary>界面检查与源码导航</summary>
 
 ```sh
 bash Scripts/check-ui.sh
 ```
 
-此集成检查需要图形会话，会短暂显示检查窗口，在 `.build/snapshots/` 保存本应用的设置与浮窗截图。使用自绘中英文样例验证 OCR；中英语言包已安装时会实际验证翻译，否则只验证布局。不会发起 DeepSeek 网络请求，也不会主动获取辅助功能或录屏权限。
+检查需要图形会话，会短暂展示窗口，把应用内的设置和浮窗截图保存至 `.build/snapshots/`。脚本使用自绘中英文样例验证 OCR。中英语言包可用时会验证翻译，否则仅验证译文布局。不会发起 DeepSeek 网络请求，也不会主动申请辅助功能或录屏权限。
 
-## 主要文件
-
-| 路径 | 职责 |
+| 文件 | 职责 |
 | --- | --- |
-| `Sources/Psst/AppController.swift` | 菜单栏、权限和窗口生命周期 |
-| `Sources/Psst/SelectionMonitor.swift` | 鼠标手势与跨应用选区读取 |
-| `Sources/Psst/SettingsView.swift` | 四页原生设置 |
-| `Sources/Psst/TranslationPanel.swift`、`TranslationView.swift` | 浮窗定位、原文和译文 |
-| `Sources/Psst/Preferences.swift` | 偏好保存、文本预处理、取消和过期结果处理 |
-| `Sources/Psst/LocalTranslation.swift`、`DeepSeek.swift` | 两种翻译路径 |
-| `Sources/Psst/ScreenTranslation.swift` | 多屏选区和 Vision OCR |
-| `Tools/MakeIcon.swift` | 从矢量路径生成应用图标 |
+| [AppController.swift](Sources/Psst/AppController.swift) | 菜单栏、权限和窗口生命周期 |
+| [SelectionMonitor.swift](Sources/Psst/SelectionMonitor.swift) | 鼠标手势与跨应用选区读取 |
+| [SettingsView.swift](Sources/Psst/SettingsView.swift) | 通用、翻译、外观和精译设置 |
+| [TranslationPanel.swift](Sources/Psst/TranslationPanel.swift) 与 [TranslationView.swift](Sources/Psst/TranslationView.swift) | 浮窗定位、原文和译文 |
+| [Preferences.swift](Sources/Psst/Preferences.swift) | 偏好保存、文本预处理和过期结果处理 |
+| [LocalTranslation.swift](Sources/Psst/LocalTranslation.swift) 与 [DeepSeek.swift](Sources/Psst/DeepSeek.swift) | 本机翻译和可选的云端精译 |
+| [ScreenTranslation.swift](Sources/Psst/ScreenTranslation.swift) | 多屏选区和 Vision OCR |
+| [MakeIcon.swift](Tools/MakeIcon.swift) | 从矢量路径生成应用图标 |
+
+</details>
+
+---
+
+[查看其他 Mac 小工具及安装说明](https://github.com/cccccrzzzz/homebrew-tap)
